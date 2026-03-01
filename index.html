@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blessed Life Church</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0a0a0a;
+--text:#fff;
+--accent:#ffd700;
+--card:rgba(255,255,255,0.05);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav h2{
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+nav a:hover{
+color:var(--accent);
+}
+
+/* MOBILE MENU */
+.menu-toggle{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+/* HERO WITH VIDEO */
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+.hero video{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-1;
+filter:brightness(40%);
+}
+
+.hero h1{
+font-size:4rem;
+color:var(--accent);
+animation:fadeUp 1.5s ease forwards;
+}
+
+.hero p{
+margin-top:20px;
+font-size:1.2rem;
+animation:fadeUp 2.5s ease forwards;
+}
+
+/* SECTION */
+section{
+padding:120px 60px;
+max-width:1200px;
+margin:auto;
+opacity:0;
+transform:translateY(40px);
+transition:1s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.section-title{
+font-size:2.5rem;
+margin-bottom:50px;
+text-align:center;
+color:var(--accent);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:var(--card);
+padding:30px;
+border-radius:20px;
+border:1px solid var(--accent);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px var(--accent);
+}
+
+/* FLOATING WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25d366;
+color:white;
+padding:15px 18px;
+border-radius:50%;
+font-size:24px;
+text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+text-align:center;
+padding:40px;
+color:#aaa;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav ul{
+display:none;
+flex-direction:column;
+background:black;
+position:absolute;
+top:70px;
+right:20px;
+padding:20px;
+}
+nav ul.active{
+display:flex;
+}
+.menu-toggle{
+display:block;
+}
+.hero h1{
+font-size:2.5rem;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<h2>Blessed Life</h2>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<ul id="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#media">Media</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+<video autoplay muted loop>
+<source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+</video>
+<div>
+<h1>Blessed Life Church</h1>
+<p>A Place of Worship, Power & Presence</p>
+</div>
+</div>
+
+<section id="about">
+<h2 class="section-title">About Our Church</h2>
+<div class="card">
+<p>We are committed to spreading the Word of God and building a strong spiritual community.</p>
+<p><strong>Senior Pastor:</strong> Pastor [Your Father's Name]</p>
+</div>
+</section>
+
+<section id="media">
+<h2 class="section-title">Media & Production</h2>
+<div class="grid">
+<div class="card">
+<h3>Professional Sound</h3>
+<p>Mixer, Wireless Mics, Monitoring</p>
+</div>
+<div class="card">
+<h3>Dynamic Lighting</h3>
+<p>LED Wash, Spotlights, Stage Control</p>
+</div>
+<div class="card">
+<h3>Live Streaming</h3>
+<p>HD Camera Setup, YouTube Live</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+<div class="card">
+<p><strong>Location:</strong> Your Church Address</p>
+<p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+<p><strong>Email:</strong> church@email.com</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Blessed Life Church | All Rights Reserved</p>
+</footer>
+
+<a href="https://wa.me/91XXXXXXXXXX" class="whatsapp">💬</a>
+
+<script>
+function toggleMenu(){
+document.getElementById("nav-links").classList.toggle("active");
+}
+
+/* Scroll Animation */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", ()=>{
+sections.forEach(sec=>{
+const top = sec.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+sec.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
